@@ -1,0 +1,47 @@
+name: Dev & Main Integration CI
+
+on:
+  push:
+    branches:
+      - dev
+      - main
+  pull_request:
+    branches:
+      - dev
+      - main
+
+jobs:
+  full-ci:
+    name: Alembic, Lint & Pytest
+    runs-on: ubuntu-latest
+
+    env:
+      DATABASE_URL: ${{ vars.DATABASE_URL || 'sqlite+aiosqlite:///./test_ci.db' }}
+      SECRET: ${{ secrets.SECRET || 'ci_test_secret' }}
+      FIRST_SUPERUSER_EMAIL: ${{ vars.FIRST_SUPERUSER_EMAIL || 'admin@example.com' }}
+      FIRST_SUPERUSER_PASSWORD: ${{ secrets.FIRST_SUPERUSER_PASSWORD || 'admin_pass' }}
+      YANDEX_DISK_TOKEN: ${{ secrets.YANDEX_DISK_TOKEN || 'ci_test_token' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install flake8 pytest pytest-asyncio
+
+      - name: Run Flake8 linter
+        run: flake8 app
+
+      - name: Apply Alembic migrations and run Pytest
+        run: |
+          alembic upgrade head
+          pytest -v || [ $? -eq 5 ]
