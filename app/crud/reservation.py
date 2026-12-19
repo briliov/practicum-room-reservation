@@ -15,13 +15,12 @@ class CRUDReservation(CRUDBase[Reservation]):
     model: type[Reservation]
 
     async def get_reservations_at_the_same_time(
-        *,
         self,
         from_reserve: datetime,
         to_reserve: datetime,
         meetingroom_id: int,
-        reservation_id: int | None = None,
         session: AsyncSession,
+        reservation_id: int | None = None,
     ) -> list[Reservation]:
         """Return reservations overlapping with the given time range and room."""
         statement = select(self.model).where(
