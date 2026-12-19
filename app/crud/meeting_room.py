@@ -19,7 +19,7 @@ class CRUDMeetingRoom(CRUDBase[MeetingRoom]):
     ) -> int | None:
         """Return a meeting room ID by its name if it exists."""
         db_room_id = await session.execute(
-            select(self.model.id).where(self.model.name == room_name)
+            select(self.model.id).where(self.model.name == room_name),
         )
         return db_room_id.scalars().first()
 

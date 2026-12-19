@@ -16,7 +16,7 @@ ROOM_ID_COL_WIDTH: int = 20
 COUNT_COL_WIDTH: int = 25
 
 
-async def set_user_permissions(
+async def publish_report(
     file_path: str,
     yandex_client: YandexDiskClient,
 ) -> str:
@@ -24,16 +24,16 @@ async def set_user_permissions(
     return await yandex_client.publish_file(file_path)
 
 
-async def spreadsheets_create(
+async def prepare_report_upload(
     yandex_client: YandexDiskClient,
     folder: str = 'Reports',
 ) -> tuple[str, str]:
     """Request an upload slot on Yandex Disk for a timestamped Excel report."""
     now_date_time: str = datetime.now().strftime(settings.report_format)
     safe_filename: str = f'Отчет_{now_date_time}'.replace(':', '-').replace(
-        ' ', '_'
+        ' ', '_',
     )
-    upload_url, file_path = await yandex_client.create_spreadsheet(
+    upload_url, file_path = await yandex_client.get_upload_url(
         safe_filename,
         folder=folder,
     )
@@ -55,7 +55,7 @@ def _build_excel_report(
             'bold': True,
             'border': 1,
             'align': 'center',
-        }
+        },
     )
     cell_format = workbook.add_format({'border': 1, 'align': 'center'})
 
@@ -86,7 +86,7 @@ def _build_excel_report(
     return output.getvalue()
 
 
-async def spreadsheets_update_value(
+async def generate_and_upload_report(
     upload_url: str,
     reservations: Sequence[Mapping[str, Any]],
     yandex_client: YandexDiskClient,

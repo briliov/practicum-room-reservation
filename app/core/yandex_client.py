@@ -37,7 +37,8 @@ class BaseAsyncHTTPClient:
         """Return active HTTP client or raise an error if uninitialized."""
         if self._client is None:
             raise RuntimeError(
-                f'{self.__class__.__name__} must be used inside an async with block.'
+                f'{self.__class__.__name__} must be used inside an async '
+                'with block.',
             )
         return self._client
 
@@ -51,12 +52,12 @@ class YandexDiskClient(BaseAsyncHTTPClient):
         self.base_url = 'https://cloud-api.yandex.net/v1/disk'
         self.headers: dict[str, str] = {'Authorization': f'OAuth {token}'}
 
-    async def create_spreadsheet(
+    async def get_upload_url(
         self,
         title: str,
         folder: str = 'Reports',
     ) -> tuple[str, str]:
-        """Create target folder if missing and fetch a pre-signed upload URL."""
+        """Create folder if missing and fetch a pre-signed upload URL."""
         await self._create_folder(folder)
 
         safe_title = title.replace('/', '-')
@@ -77,14 +78,15 @@ class YandexDiskClient(BaseAsyncHTTPClient):
         return upload_url, file_path
 
     async def upload_file(self, upload_url: str, content: bytes) -> None:
-        """Upload binary Excel content to Yandex Disk using a pre-signed URL."""
+        """Upload binary Excel data to Yandex Disk via pre-signed URL."""
         response: httpx.Response = await self.client.put(
             upload_url,
             content=content,
             headers={
                 'Content-Type': (
-                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-                )
+                    'application/vnd.openxmlformats-officedocument.'
+                    'spreadsheetml.sheet'
+                ),
             },
         )
         response.raise_for_status()
@@ -132,12 +134,15 @@ class YandexDiskClient(BaseAsyncHTTPClient):
                 raise
 
 
-async def get_yandex_client() -> AsyncGenerator[YandexDiskClient, None]:
-    """FastAPI dependency providing an initialized YandexDiskClient."""
+async def get_yandex_client() -> AsyncGenerator[YandexDiskClient]:
+    """Provide an initialized YandexDiskClient dependency."""
     if settings.yandex_disk_token is None:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail='Yandex Disk is not configured. Please add YANDEX_DISK_TOKEN to .env.',
+            detail=(
+                'Yandex Disk is not configured. Please add'
+                ' YANDEX_DISK_TOKEN to .env.'
+            ),
         )
 
     async with YandexDiskClient(settings.yandex_disk_token) as client:

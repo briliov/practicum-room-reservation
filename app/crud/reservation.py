@@ -22,7 +22,7 @@ class CRUDReservation(CRUDBase[Reservation]):
         session: AsyncSession,
         reservation_id: int | None = None,
     ) -> list[Reservation]:
-        """Return reservations overlapping with the given time range and room."""
+        """Return overlapping reservations for the given room and time."""
         statement = select(self.model).where(
             self.model.meetingroom_id == meetingroom_id,
             and_(
@@ -45,14 +45,14 @@ class CRUDReservation(CRUDBase[Reservation]):
             select(self.model).where(
                 self.model.meetingroom_id == room_id,
                 self.model.to_reserve > datetime.now(),
-            )
+            ),
         )
         return list(reservations.scalars().all())
 
     async def get_by_user(self, session: AsyncSession, user: User):
         """Return all reservations made by the specified user."""
         reservations = await session.execute(
-            select(Reservation).where(Reservation.user_id == user.id)
+            select(Reservation).where(Reservation.user_id == user.id),
         )
         return reservations.scalars().all()
 
@@ -62,7 +62,7 @@ class CRUDReservation(CRUDBase[Reservation]):
         to_reserve: datetime,
         session: AsyncSession,
     ) -> list[dict[str, int]]:
-        """Return reservation counts grouped by meeting room within time range."""
+        """Return reservation counts grouped by room within time range."""
         statement = (
             select(
                 self.model.meetingroom_id,

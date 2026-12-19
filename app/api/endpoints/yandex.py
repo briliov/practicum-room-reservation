@@ -1,4 +1,4 @@
-"""API endpoints for generating and uploading reservation reports to Yandex Disk."""
+"""API endpoints for generating and uploading reports to Yandex Disk."""
 
 from datetime import datetime, timedelta
 
@@ -8,10 +8,10 @@ from app.api.dependencies import SessionDep
 from app.core.user import current_superuser
 from app.core.yandex_client import YandexDiskClientDep
 from app.crud.reservation import reservation_crud
-from app.services.yandex_api import (
-    set_user_permissions,
-    spreadsheets_create,
-    spreadsheets_update_value,
+from app.services.yandex_disk import (
+    generate_and_upload_report,
+    prepare_report_upload,
+    publish_report,
 )
 
 REPORT_START_DATE: datetime = datetime(2000, 1, 1)
@@ -27,7 +27,7 @@ router: APIRouter = APIRouter()
     dependencies=[Depends(current_superuser)],
     summary='Создать Excel-отчёт на Яндекс Диске',
     description=(
-        'Создаёт Excel-файл с отчётом по бронированиям переговорок. '
+        'Создаёт Excel-файл c отчётом по бронированиям переговорок. '
         'Файл сохраняется на Яндекс Диске в папке "Reports" '
         'и становится доступен по публичной ссылке.\n\n'
         'Требуются права суперпользователя.'
@@ -37,9 +37,9 @@ async def get_report(
     session: SessionDep,
     yandex_client: YandexDiskClientDep,
 ) -> str:
-    """Generate a reservation Excel report on Yandex Disk and return its URL."""
+    """Generate an Excel report on Yandex Disk and return its URL."""
     to_date: datetime = datetime.now() + timedelta(
-        days=DAYS_PER_YEAR * REPORT_FUTURE_YEARS
+        days=DAYS_PER_YEAR * REPORT_FUTURE_YEARS,
     )
     reservations = await reservation_crud.get_count_res_at_the_same_time(
         from_reserve=REPORT_START_DATE,
@@ -54,11 +54,11 @@ async def get_report(
         )
 
     try:
-        upload_url, file_path = await spreadsheets_create(yandex_client)
-        await spreadsheets_update_value(
-            upload_url, reservations, yandex_client
+        upload_url, file_path = await prepare_report_upload(yandex_client)
+        await generate_and_upload_report(
+            upload_url, reservations, yandex_client,
         )
-        public_url: str = await set_user_permissions(file_path, yandex_client)
+        public_url: str = await publish_report(file_path, yandex_client)
         return public_url
     except HTTPException:
         raise

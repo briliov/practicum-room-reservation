@@ -11,7 +11,7 @@ from app.core.init_db import create_first_superuser
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     """Create the initial superuser on application startup."""
     await create_first_superuser()
     yield

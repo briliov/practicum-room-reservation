@@ -62,7 +62,9 @@ async def partially_update_meeting_room(
         await check_name_duplicate(obj_in.name, session)
 
     meeting_room = await meeting_room_crud.update(
-        meeting_room, obj_in, session
+        meeting_room,
+        obj_in,
+        session,
     )
     return meeting_room
 

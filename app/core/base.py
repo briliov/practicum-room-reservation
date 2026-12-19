@@ -1,4 +1,3 @@
-# ruff: noqa: F401
 """Imports the Base class and all models for Alembic."""
 
 from app.core.db import Base

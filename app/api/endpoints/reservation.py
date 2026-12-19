@@ -30,13 +30,14 @@ async def create_reservation(
 ) -> Reservation:
     """Create a new meeting room reservation after validating room and time."""
     await check_meeting_room_exists(
-        meeting_room_id=reservation.meetingroom_id, session=session
+        meeting_room_id=reservation.meetingroom_id,
+        session=session,
     )
     await check_reservation_intersections(
-        **reservation.model_dump(), session=session
+        **reservation.model_dump(), session=session,
     )
     new_reservation = await reservation_crud.create(
-        obj_in=reservation, session=session, user=user
+        obj_in=reservation, session=session, user=user,
     )
     return new_reservation
 
@@ -65,7 +66,7 @@ async def delete_reservation(
 ):
     """Delete an existing reservation by ID."""
     reservation = await check_reservation_before_edit(
-        reservation_id, session, user
+        reservation_id, session, user,
     )
     reservation = await reservation_crud.remove(reservation, session)
     return reservation
@@ -80,7 +81,7 @@ async def update_reservation(
 ):
     """Update an existing reservation by ID."""
     reservation = await check_reservation_before_edit(
-        reservation_id, session, user
+        reservation_id, session, user,
     )
     await check_reservation_intersections(
         **obj_in.model_dump(),
@@ -107,6 +108,6 @@ async def get_my_reservations(
 ):
     """Return all reservations for the current user."""
     reservations = await reservation_crud.get_by_user(
-        session=session, user=user
+        session=session, user=user,
     )
     return reservations

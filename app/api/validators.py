@@ -33,18 +33,21 @@ async def _get_object_or_404[ModelType: CommonMixin](
 
 
 async def check_reservation_before_edit(
-    reservation_id: int, session: AsyncSession, user: User
+    reservation_id: int, session: AsyncSession, user: User,
 ) -> Reservation:
     """Return a reservation by ID or raise a 404 error if not found."""
     reservation = await reservation_crud.get(
-        obj_id=reservation_id, session=session
+        obj_id=reservation_id, session=session,
     )
     if not reservation:
         raise HTTPException(status_code=404, detail='Reservation not found!')
     if reservation.user_id != user.id and not user.is_superuser:
         raise HTTPException(
             status_code=403,
-            detail="It is impossible to edit or delete someone else's reservation!",
+            detail=(
+                "It is impossible to edit or delete someone else's "
+                'reservation!'
+            ),
         )
     return reservation
 
@@ -71,7 +74,7 @@ async def check_name_duplicate(
     if room_id is not None:
         raise HTTPException(
             status_code=HTTPStatus.UNPROCESSABLE_ENTITY,
-            detail='Переговорка с таким именем уже существует!',
+            detail='Переговорка c таким именем уже существует!',
         )
 
 

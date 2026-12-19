@@ -1,4 +1,4 @@
-"""Database connection, base declarative class, and async engine configuration."""
+"""Database connection, declarative base, and async engine setup."""
 
 from collections.abc import AsyncGenerator
 
@@ -39,11 +39,12 @@ engine = create_async_engine(settings.database_url)
 
 # Factory for creating asynchronous database sessions
 AsyncSessionLocal: async_sessionmaker[AsyncSession] = async_sessionmaker(
-    engine, expire_on_commit=False
+    engine,
+    expire_on_commit=False,
 )
 
 
-async def get_async_session() -> AsyncGenerator[AsyncSession, None]:
+async def get_async_session() -> AsyncGenerator[AsyncSession]:
     """Yield an asynchronous database session for a request."""
     async with AsyncSessionLocal() as async_session:
         yield async_session

@@ -10,7 +10,7 @@ from app.models.user import User
 
 
 class CRUDBase[ModelType: CommonMixin]:
-    """Base class with default asynchronous CRUD methods for a database model."""
+    """Base class with default async CRUD methods for a database model."""
 
     def __init__(self, model: type[ModelType]) -> None:
         """Initialize the CRUD instance with a specific SQLAlchemy model."""
@@ -23,7 +23,7 @@ class CRUDBase[ModelType: CommonMixin]:
     ) -> ModelType | None:
         """Retrieve a single record from the database by its ID."""
         db_obj = await session.execute(
-            select(self.model).where(self.model.id == obj_id)
+            select(self.model).where(self.model.id == obj_id),
         )
         return db_obj.scalars().first()
 
@@ -57,7 +57,7 @@ class CRUDBase[ModelType: CommonMixin]:
         obj_in: BaseModel,
         session: AsyncSession,
     ) -> ModelType:
-        """Update an existing database record with fields from the input schema."""
+        """Update a database record with fields from the input schema."""
         obj_data = jsonable_encoder(db_obj)
         update_data = obj_in.model_dump(exclude_unset=True)
 

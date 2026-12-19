@@ -16,7 +16,7 @@ get_user_manager_context = contextlib.asynccontextmanager(get_user_manager)
 
 
 async def create_user(
-    email: EmailStr, password: str, is_superuser: bool = False
+    email: EmailStr, password: str, is_superuser: bool = False,
 ) -> None:
     """Create a new user in the database if they do not exist yet."""
     try:
@@ -30,7 +30,7 @@ async def create_user(
                     email=email,
                     password=password,
                     is_superuser=is_superuser,
-                )
+                ),
             )
     except UserAlreadyExists:
         pass
