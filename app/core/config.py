@@ -14,6 +14,9 @@ class Settings(BaseSettings):
     first_superuser_email: EmailStr | None = None
     first_superuser_password: str | None = None
 
+    yandex_disk_token: str | None = None
+    report_format: str = '%Y/%m/%d %H:%M:%S'
+
     model_config = SettingsConfigDict(env_file='.env', extra='ignore')
 
 
