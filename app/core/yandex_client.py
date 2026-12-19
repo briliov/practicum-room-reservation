@@ -59,7 +59,8 @@ class YandexDiskClient(BaseAsyncHTTPClient):
         """Create target folder if missing and fetch a pre-signed upload URL."""
         await self._create_folder(folder)
 
-        file_path: str = f'disk:/{folder}/{title}.xlsx'
+        safe_title = title.replace('/', '-')
+        file_path: str = f'app:/{folder}/{safe_title}.xlsx'
         response: httpx.Response = await self.client.get(
             f'{self.base_url}/resources/upload',
             headers=self.headers,
@@ -123,7 +124,7 @@ class YandexDiskClient(BaseAsyncHTTPClient):
             response: httpx.Response = await self.client.put(
                 f'{self.base_url}/resources',
                 headers=self.headers,
-                params={'path': f'disk:/{folder}'},
+                params={'path': f'app:/{folder}'},
             )
             response.raise_for_status()
         except httpx.HTTPStatusError as exc:
