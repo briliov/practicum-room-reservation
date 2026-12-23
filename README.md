@@ -15,11 +15,8 @@ An asynchronous REST API service for managing office meeting room reservations, 
 
 ## Tech Stack
 
-* **Core Framework:** Python 3.13, FastAPI, Uvicorn, Pydantic v2 (`pydantic-settings`)
-* **Database & ORM:** SQLAlchemy 2.0 (Async), `aiosqlite` (SQLite), Alembic
-* **Authentication:** `fastapi-users[sqlalchemy]` (JWT Bearer)
-* **External Integrations:** `httpx` (Async REST client), `XlsxWriter` (Excel workbook builder)
-* **Code Quality & CI:** Ruff, Mypy, Pytest, GitHub Actions
+<!-- PROJECTS:START -->
+<!-- PROJECTS:END -->
 
 ## Quick Start
 
