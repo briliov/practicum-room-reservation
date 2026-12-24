@@ -1,5 +1,9 @@
 # Meeting Room Reservation Service
 
+<!-- TECH_STACK:START layout="inline" -->
+<!-- TECH_STACK:END -->
+
+
 An asynchronous REST API service for managing office meeting room reservations, featuring JWT-based user authentication, role-based access control, conflict-free time slot validation, and automated Excel report generation uploaded directly to Yandex Disk.
 
 ---
@@ -12,11 +16,6 @@ An asynchronous REST API service for managing office meeting room reservations, 
 * **Yandex Disk Excel Reports:** In-memory `.xlsx` report generation via `XlsxWriter` (`io.BytesIO`) aggregating reservation counts per room, uploaded and published to Yandex Disk via an asynchronous `httpx` client (`POST /yandex/`).
 
 ---
-
-## Tech Stack
-
-<!-- PROJECTS:START -->
-<!-- PROJECTS:END -->
 
 ## Quick Start
 
