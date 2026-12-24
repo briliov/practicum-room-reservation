@@ -5,7 +5,9 @@
   <a href="https://github.com/briliov?tab=repositories&topic=python"><img src="https://raw.githubusercontent.com/briliov/gh-readme-hub/master/assets/badges/python.svg" alt="PYTHON" vspace="4" hspace="3"></a>
   <a href="https://github.com/briliov?tab=repositories&topic=pydantic"><img src="https://raw.githubusercontent.com/briliov/gh-readme-hub/master/assets/badges/pydantic.svg" alt="PYDANTIC" vspace="4" hspace="3"></a>
   <a href="https://github.com/briliov?tab=repositories&topic=sqlalchemy"><img src="https://raw.githubusercontent.com/briliov/gh-readme-hub/master/assets/badges/sqlalchemy.svg" alt="SQLALCHEMY" vspace="4" hspace="3"></a>
+  <a href="https://github.com/briliov?tab=repositories&topic=alembic"><img src="https://raw.githubusercontent.com/briliov/gh-readme-hub/master/assets/badges/alembic.svg" alt="ALEMBIC" vspace="4" hspace="3"></a>
   <a href="https://github.com/briliov?tab=repositories&topic=sqlite"><img src="https://raw.githubusercontent.com/briliov/gh-readme-hub/master/assets/badges/sqlite.svg" alt="SQLITE" vspace="4" hspace="3"></a>
+  <a href="https://github.com/briliov?tab=repositories&topic=xlsxwriter"><img src="https://raw.githubusercontent.com/briliov/gh-readme-hub/master/assets/badges/xlsxwriter.svg" alt="XLSXWRITER" vspace="4" hspace="3"></a>
 </p>
 <!-- TECH_STACK:END -->
 
